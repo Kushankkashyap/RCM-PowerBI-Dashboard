@@ -1,92 +1,136 @@
-# 🏥 US Healthcare RCM Analytics Dashboard — Power BI
+# 🏥 US Healthcare RCM Analytics — Power BI
 
-## 📊 Project Overview
-A comprehensive Power BI analytics dashboard built to monitor and analyze US Healthcare Revenue Cycle Management (RCM) performance across claims, denials, AR aging, and team productivity.
+> **End-to-end Revenue Cycle Management analytics dashboard for claims, denials, AR aging and team performance**
 
-**Dataset:** 2,000 synthetic claims records | Jan 2023 – Jun 2024
+[![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
+[![DAX](https://img.shields.io/badge/DAX-Data%20Analysis-5A5A5A?style=for-the-badge)](https://learn.microsoft.com/en-us/dax/)
+[![Healthcare Analytics](https://img.shields.io/badge/Domain-US%20Healthcare%20RCM-2E7D32?style=for-the-badge)](https://www.hhs.gov/)
+
+## 🎯 Business Objective
+
+Analyze the healthcare claims lifecycle to help RCM teams monitor **denials, collections, AR aging, payment speed and specialist performance** — with a focus on identifying operational risks and actionable improvement areas.
+
+**Dataset:** 2,000 synthetic claims | Jan 2023 – Jun 2024  
+**Domain:** US Healthcare — Revenue Cycle Management  
 **Tool:** Power BI Desktop
-**Domain:** US Healthcare — Revenue Cycle Management (RCM)
+
+> **Portfolio note:** The dataset is synthetic and is used to demonstrate analytics, KPI design and dashboard development without exposing real patient information.
 
 ---
 
-## 🎯 Business Problem
-Healthcare providers lose millions annually due to claim denials, slow AR collection, and lack of real-time visibility into billing performance. This dashboard replicates real-world RCM analytics to help operations teams track KPIs and take corrective action faster.
+## 🧩 Data Model
+
+| Table | Rows | Purpose |
+|---|---:|---|
+| `Claims_Data` | 2,000 | Claim lifecycle, status, amounts and denial information |
+| `AR_Aging` | ~700 | Outstanding claims and aging buckets |
+| `Date_Table` | 548 | Calendar and time-intelligence analysis |
+| `Payer_Ref` | 7 | Payer reference and segmentation |
+
+### Relationships
+
+- `Claims_Data[DateOfService]` → `Date_Table[Date]`
+- `Claims_Data[PayerName]` → `Payer_Ref[PayerName]`
+- `AR_Aging[ClaimID]` → `Claims_Data[ClaimID]`
+
+The model uses a dedicated date table and separates business measures into a `_Measures` table for maintainability.
 
 ---
 
-## 📁 Dataset Tables
-| Table | Rows | Description |
-|-------|------|-------------|
-| Claims_Data | 2,000 | Full claim lifecycle — status, amounts, denial codes |
-| AR_Aging | ~700 | Outstanding claims with aging buckets |
-| Date_Table | 548 | Calendar table for time intelligence |
-| Payer_Ref | 7 | Payer reference data |
+## 📊 Dashboard Pages
 
----
+### 1. Executive Overview
+Executive KPI view covering claim status, payer mix and overall RCM performance.
 
-## 📈 Dashboard Pages
-1. **Executive Overview** — KPI cards, claim status, payer breakdown
-2. **Denial Management** — Denial rate, top codes, payer analysis, trends
-3. **AR Aging** — Aging buckets, outstanding by payer, top stuck claims
-4. **Claim Status Pipeline** — Funnel, submission trends, CPT analysis
-5. **Team Performance** — Per-specialist denial rate, productivity, collections
+### 2. Denial Management
+Denial rate, denial-code trends, payer analysis and opportunities for prevention.
 
----
+### 3. AR Aging
+Aging buckets, outstanding balances, payer exposure and claims requiring follow-up.
 
-## 🔑 Key KPIs Tracked
-- Denial Rate % (Target: <15%)
-- First Pass Resolution Rate % (Target: >65%)
-- AR Over 90 Days % (Target: <25%)
-- Avg Days to Payment (Target: <35 days)
-- Net Collection Rate % (Target: >45%)
-- Clean Claim Rate %
+### 4. Claim Status Pipeline
+Claim lifecycle funnel, submission trends and CPT-level analysis.
 
----
-
-## 🛠️ DAX Measures Built
-- Denial Rate %, First Pass Rate %, Clean Claim Rate %
-- Revenue At Risk, Net Collection Rate %
-- AR Over 90 Days %, Avg Days to Payment
-- MoM Denial Rate change, YTD Claims, MTD Revenue
-
----
-
-## 💡 Key Insights from the Data
-- Overall Denial Rate: ~16.6% — above industry benchmark of <10%
-- CO-16 (Missing Information) is the #1 denial reason — process gap at charge capture
-- 90+ Days AR represents significant revenue risk — priority for follow-up
-- Medicare shows fastest avg payment days; Medicaid slowest
-- Carol Davis has highest denial rate (17.85%) — retraining recommended
-- Blue Cross Blue Shield has highest claim volume and denial count
-
----
-
-## 📸 Screenshots
+### 5. Team Performance
+Specialist-level denial rate, productivity and collection performance.
 
 ![Executive Overview](01_Executive_Overview.png)
-![Denial Management](02_Denial_Management.png)
-![AR Aging](03_AR_Aging.png)
-![Claim Status](04_Claim_Status.png)
-![Team Performance](05_Team_Performance.png)
 
 ---
 
-## 🏗️ How to Use
-1. Download `RCM_Dataset.xlsx`
-2. Open Power BI Desktop
-3. Get Data → Excel → Select all 4 sheets
-4. Build relationships:
-   - Claims_Data → Date_Table (DateOfService → Date)
-   - Claims_Data → Payer_Ref (PayerName → PayerName)
-   - AR_Aging → Claims_Data (ClaimID → ClaimID)
-5. Mark Date_Table as Date Table
-6. Create DAX measures in _Measures table
-7. Build 5 dashboard pages
+## 🔑 Key KPIs
+
+- **Denial Rate %** — target: <15%
+- **First Pass Resolution Rate %** — target: >65%
+- **AR Over 90 Days %** — target: <25%
+- **Average Days to Payment** — target: <35 days
+- **Net Collection Rate %** — target: >45%
+- **Clean Claim Rate %**
+
+### DAX Measures
+
+The dashboard includes measures for:
+
+- Denial Rate and First Pass Resolution
+- Clean Claim Rate
+- Revenue at Risk
+- Net Collection Rate
+- AR Over 90 Days
+- Average Days to Payment
+- Month-over-Month Denial Rate change
+- YTD Claims and MTD Revenue
+
+---
+
+## 💡 Key Findings → Business Actions
+
+### Denials are above the dashboard target
+The overall denial rate is approximately **16.6%**, above the dashboard target of <15%.
+
+**Action:** prioritize denial-prevention workflows and monitor denial rate by payer, code and specialist.
+
+### CO-16 is the leading denial reason
+CO-16 (missing/incomplete information) is the top denial category in the dataset.
+
+**Action:** strengthen pre-submission validation and charge-entry checks for missing or incomplete claim information.
+
+### 90+ day AR is a material collection risk
+The dashboard highlights aged AR as an area requiring focused follow-up.
+
+**Action:** prioritize high-value aged claims and establish payer-specific escalation queues.
+
+### Payment speed varies by payer
+Medicare has the fastest average payment time in the analysis, while Medicaid is the slowest.
+
+**Action:** use payer-level turnaround visibility to prioritize follow-up and understand collection bottlenecks.
+
+### Specialist-level variation is visible
+Carol Davis has the highest denial rate at **17.85%** in the dataset.
+
+**Action:** investigate denial mix and provide targeted coaching rather than treating specialist performance as a single aggregate metric.
+
+### Blue Cross Blue Shield has the highest claim volume and denial count
+High volume makes this payer particularly important when evaluating denial-prevention opportunities.
+
+**Action:** combine volume with denial rate and denial reason to identify the highest-impact process improvements.
+
+---
+
+## 🛠️ How to Explore the Project
+
+1. Download `RCM_Dataset.xlsx`.
+2. Open Power BI Desktop.
+3. Load all four sheets from Excel.
+4. Recreate the relationships listed in the **Data Model** section.
+5. Mark `Date_Table` as the model's Date Table.
+6. Create or review measures in the `_Measures` table.
+7. Open the supplied `.pbix` file to explore the completed dashboard.
 
 ---
 
 ## 📂 Repository Structure
-```
+
+```text
 RCM-PowerBI-Dashboard/
 ├── README.md
 ├── RCM_Dataset.xlsx
@@ -100,6 +144,13 @@ RCM-PowerBI-Dashboard/
 
 ---
 
+## 🚀 Skills Demonstrated
+
+**Power BI · DAX · Data Modeling · KPI Development · Healthcare Analytics · RCM Analytics · Denial Analysis · AR Aging · Business Reporting · Dashboard Design**
+
 ## 👤 Author
-**Kushank Kashyap** — Business Analyst | US Healthcare RCM | Power BI | SQL
-[LinkedIn](https://linkedin.com/in/kushankkashyap) | [GitHub](https://github.com/Kushankkashyap)
+
+**Kushank Kashyap**  
+Business Analyst | Data Analyst | BI & Reporting | US Healthcare RCM
+
+Focused on turning operational data into **clear KPIs, root-cause insights and decision-ready reporting**.
