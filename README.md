@@ -16,6 +16,18 @@ Analyze the healthcare claims lifecycle to help RCM teams monitor **denials, col
 
 > **Portfolio note:** The dataset is synthetic and is used to demonstrate analytics, KPI design and dashboard development without exposing real patient information.
 
+## 🔗 Project Files & Dashboard Pages
+
+- [Open the Power BI report](US_Healthcare_RCM_Analytics_Dashboard.pbix)
+- [Download the synthetic source workbook](RCM_Dataset.xlsx)
+- [Executive Overview](01_Executive_Overview.png)
+- [Denial Management](02_Denial_Management.png)
+- [AR Aging](03_AR_Aging.png)
+- [Claim Status](04_Claim_Status.png)
+- [Team Performance](05_Team_Performance.png)
+
+**Interpretation note:** KPI thresholds listed in this portfolio project are analytical targets configured for this demonstration. They should not be interpreted as universal healthcare-industry benchmarks.
+
 ---
 
 ## 🧩 Data Model
