@@ -12,21 +12,32 @@ Analyze the healthcare claims lifecycle to help RCM teams monitor **denials, col
 
 **Dataset:** 2,000 synthetic claims | Jan 2023 – Jun 2024  
 **Domain:** US Healthcare — Revenue Cycle Management  
-**Tool:** Power BI Desktop
+**Tools:** Power BI Desktop, DAX and Power Query
 
 > **Portfolio note:** The dataset is synthetic and is used to demonstrate analytics, KPI design and dashboard development without exposing real patient information.
 
 ## 🔗 Project Files & Dashboard Pages
 
-- [Open the Power BI report](US_Healthcare_RCM_Analytics_Dashboard.pbix)
-- [Download the synthetic source workbook](RCM_Dataset.xlsx)
-- [Executive Overview](01_Executive_Overview.png)
-- [Denial Management](02_Denial_Management.png)
-- [AR Aging](03_AR_Aging.png)
-- [Claim Status](04_Claim_Status.png)
-- [Team Performance](05_Team_Performance.png)
+- [Open the Power BI report](powerbi/US_Healthcare_RCM_Analytics_Dashboard.pbix)
+- [Download the synthetic source workbook](data/RCM_Dataset.xlsx)
+- [Executive Overview](screenshots/01_Executive_Overview.png)
+- [Denial Management](screenshots/02_Denial_Management.png)
+- [AR Aging](screenshots/03_AR_Aging.png)
+- [Claim Status](screenshots/04_Claim_Status.png)
+- [Team Performance](screenshots/05_Team_Performance.png)
 
 **Interpretation note:** KPI thresholds listed in this portfolio project are analytical targets configured for this demonstration. They should not be interpreted as universal healthcare-industry benchmarks.
+
+## Dashboard Preview
+
+### Executive Overview
+![Healthcare RCM Executive Overview](screenshots/01_Executive_Overview.png)
+
+### Denial Management
+![Healthcare RCM Denial Management](screenshots/02_Denial_Management.png)
+
+### AR Aging
+![Healthcare RCM AR Aging](screenshots/03_AR_Aging.png)
 
 ---
 
@@ -66,7 +77,7 @@ Claim lifecycle funnel, submission trends and CPT-level analysis.
 ### 5. Team Performance
 Specialist-level denial rate, productivity and collection performance.
 
-![Executive Overview](01_Executive_Overview.png)
+![Executive Overview](screenshots/01_Executive_Overview.png)
 
 ---
 
@@ -130,7 +141,7 @@ High volume makes this payer particularly important when evaluating denial-preve
 
 ## 🛠️ How to Explore the Project
 
-1. Download `RCM_Dataset.xlsx`.
+1. Download `data/RCM_Dataset.xlsx`.
 2. Open Power BI Desktop.
 3. Load all four sheets from Excel.
 4. Recreate the relationships listed in the **Data Model** section.
@@ -145,13 +156,16 @@ High volume makes this payer particularly important when evaluating denial-preve
 ```text
 RCM-PowerBI-Dashboard/
 ├── README.md
-├── RCM_Dataset.xlsx
-├── US_Healthcare_RCM_Analytics_Dashboard.pbix
-├── 01_Executive_Overview.png
-├── 02_Denial_Management.png
-├── 03_AR_Aging.png
-├── 04_Claim_Status.png
-└── 05_Team_Performance.png
+├── data/
+│   └── RCM_Dataset.xlsx
+├── powerbi/
+│   └── US_Healthcare_RCM_Analytics_Dashboard.pbix
+└── screenshots/
+    ├── 01_Executive_Overview.png
+    ├── 02_Denial_Management.png
+    ├── 03_AR_Aging.png
+    ├── 04_Claim_Status.png
+    └── 05_Team_Performance.png
 ```
 
 ---
