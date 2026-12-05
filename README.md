@@ -77,8 +77,6 @@ Claim lifecycle funnel, submission trends and CPT-level analysis.
 ### 5. Team Performance
 Specialist-level denial rate, productivity and collection performance.
 
-![Executive Overview](screenshots/01_Executive_Overview.png)
-
 ---
 
 ## 🔑 Key KPIs
