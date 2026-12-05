@@ -4,6 +4,7 @@
 
 [![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 [![DAX](https://img.shields.io/badge/DAX-Data%20Analysis-5A5A5A?style=for-the-badge)](https://learn.microsoft.com/en-us/dax/)
+[![Power Query](https://img.shields.io/badge/Power%20Query-ETL-217346?style=for-the-badge)](https://learn.microsoft.com/en-us/power-query/)
 [![Healthcare Analytics](https://img.shields.io/badge/Domain-US%20Healthcare%20RCM-2E7D32?style=for-the-badge)](https://www.hhs.gov/)
 
 ## 🎯 Business Objective
